@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f8">
+  <meta name="description" content="Binti is seeking kind, honest advice and perspectives from people who have been there.">
+  <title>Binti | Seeking Advice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #633344;
+      --paper: #fff8fa;
+      --pink: #f3d9e1;
+      --rose: #d291a5;
+      --muted: #875f6d;
+      --line: #efdde3;
+      --content: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      color: var(--ink);
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgb(99 51 68 / 18%);
+    }
+    .wordmark {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a {
+      color: #784b5b;
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+    .nav-links a:hover { color: #b66f87; }
+    .nav-links .nav-contact {
+      padding: 11px 16px;
+      border: 1px solid #d5b2bd;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+    .nav-links .nav-contact:hover { border-color: #b66f87; color: #a45b74; }
+
+    .hero {
+      position: relative;
+      min-height: 690px;
+      height: min(840px, 100svh);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #f5e1e7;
+      color: var(--ink);
+    }
+      .hero-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 54%;
+        filter: grayscale(1) sepia(.3) hue-rotate(295deg) saturate(1.5);
+        opacity: .6;
+      }
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      background: rgb(255 235 241 / 52%);
+      content: "";
+    }
+    .hero-inner { position: relative; z-index: 1; padding-top: 76px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: #a45b74;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 860px;
+      margin-bottom: 23px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(64px, 10vw, 126px);
+      font-weight: 600;
+      line-height: .94;
+      letter-spacing: 0;
+    }
+    .hero-copy { max-width: 440px; margin-bottom: 34px; color: #754b5b; font-size: 17px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: #e7b9c8; color: var(--ink); }
+    .button-primary:hover { background: #dda5b7; }
+    .button-quiet { border-color: #c28b9d; color: var(--ink); }
+    .button-quiet:hover { background: rgb(255 248 250 / 65%); }
+    .hero-note {
+      position: absolute;
+      z-index: 1;
+      right: max(24px, calc((100vw - var(--content)) / 2));
+      bottom: 38px;
+      color: #875f6d;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    .section { padding: 108px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 42px; }
+    .section-kicker { margin-bottom: 12px; color: #a45b74; font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-family: "Cormorant Garamond", serif; font-size: clamp(38px, 5vw, 58px); font-weight: 600; line-height: 1.05; letter-spacing: 0; }
+    .section-aside { max-width: 315px; margin-bottom: 4px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .about { border-bottom: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 100px; align-items: start; }
+    .about h2 { max-width: 430px; }
+    .about-copy { padding-top: 10px; }
+    .about-copy p { margin-bottom: 18px; color: #754b5b; font-size: 16px; line-height: 1.85; }
+    .about-copy .signature { margin-top: 28px; color: var(--ink); font-family: "Cormorant Garamond", serif; font-size: 25px; font-weight: 600; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .skill { padding: 9px 12px; border: 1px solid var(--line); border-radius: 2px; color: #754b5b; font-size: 12px; }
+
+    .work { background: #fff0f4; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 24px; }
+    .project { min-width: 0; }
+    .project-image-wrap { position: relative; aspect-ratio: 1.48; margin-bottom: 18px; overflow: hidden; background: #f0d7df; }
+    .project-image { width: 100%; height: 100%; display: block; object-fit: cover; filter: grayscale(1) sepia(.28) hue-rotate(295deg) saturate(1.45); transition: transform 350ms ease; }
+    .project-image-wrap::after { position: absolute; inset: 0; background: rgb(231 185 200 / 18%); content: ""; pointer-events: none; }
+    .project:hover .project-image { transform: scale(1.035); }
+    .project-index { position: absolute; top: 14px; left: 14px; padding: 7px 10px; background: var(--pink); color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: 0; }
+    .project-info { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
+    .project h3 { margin-bottom: 6px; font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 600; letter-spacing: 0; }
+    .project p { max-width: 400px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .project-arrow { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #d5b2bd; border-radius: 50%; font-size: 16px; }
+
+    .contact { padding: 106px 0; background: #f7e4ea; color: var(--ink); }
+    .contact-grid { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+    .contact .section-kicker { color: #a45b74; }
+    .contact h2 { max-width: 620px; }
+    .contact-copy { max-width: 390px; margin: 20px 0 0; color: #875f6d; font-size: 14px; line-height: 1.75; }
+    .contact-button { flex: 0 0 auto; }
+    .footer { padding: 21px 0; background: #f7e4ea; color: #875f6d; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-top: 1px solid #e8cbd5; padding-top: 19px; font-size: 11px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer a { color: var(--ink); text-decoration: none; }
+    .footer a:hover { color: #a45b74; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 36px, var(--content)); }
+      .nav { min-height: 70px; }
+      .nav-links { gap: 17px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links .nav-contact { padding: 9px 11px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .hero { min-height: 650px; height: 88svh; max-height: 780px; }
+      .hero-image { object-position: 58% center; }
+      .hero h1 { font-size: clamp(60px, 15vw, 94px); }
+      .hero-copy { max-width: 360px; font-size: 15px; }
+      .hero-note { right: 18px; bottom: 20px; font-size: 10px; }
+      .section { padding: 76px 0; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
+      .section-aside { max-width: 420px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .about-copy { padding-top: 0; }
+      .projects { grid-template-columns: 1fr; gap: 30px; }
+      .project-image-wrap { aspect-ratio: 1.55; }
+      .contact { padding: 78px 0; }
+      .contact-grid { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 400px) {
+      .wrap { width: calc(100% - 30px); }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 11px; }
+      .hero h1 { font-size: 58px; }
+      .button { padding-inline: 14px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#home">Binti<span aria-hidden="true">.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Advice topics</a>
+        <a class="nav-contact" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="A soft pink floral arrangement" fetchpriority="high">
+      <div class="hero-inner wrap">
+        <p class="eyebrow">A place for shared wisdom</p>
+        <h1 id="hero-title">Binti is seeking<br>your perspective.</h1>
+        <p class="hero-copy">I’m growing as a creative and looking for kind, honest advice from people who’ve been there.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">Share your advice <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="#work">Topics I’m exploring <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="hero-note">BINTI'S ADVICE JOURNEY &nbsp;·&nbsp; OPEN TO YOUR PERSPECTIVE</p>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-grid wrap">
+        <div>
+          <p class="section-kicker">A little about me</p>
+          <h2>Learning out loud, one good conversation at a time.</h2>
+        </div>
+        <div class="about-copy">
+          <p>Hi, I’m Binti. I’m building my skills, finding my direction, and learning from people who are generous with what they know.</p>
+          <p>I made this space to ask for advice, hear different perspectives, and connect with people who remember what it was like to be starting out.</p>
+          <div class="skills" aria-label="Skills and interests">
+            <span class="skill">Creative direction</span>
+            <span class="skill">Building confidence</span>
+            <span class="skill">Growing my skills</span>
+            <span class="skill">Finding opportunities</span>
+          </div>
+          <p class="signature">Warmly, Binti<span aria-hidden="true">.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Your experience could help</p>
+            <h2>What I’d love advice on</h2>
+          </div>
+            <p class="section-aside">Choose a topic you know well, or share a lesson you wish you’d heard when you were starting out.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Soft pink flowers in bloom" loading="lazy">
+              <span class="project-index">PROJECT 01</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Finding my direction</h3>
+                <p>How did you discover the work that feels right for you? I’d value your perspective.</p>
+              </div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A bouquet of pink flowers" loading="lazy">
+              <span class="project-index">PROJECT 02</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Building a portfolio</h3>
+                <p>What makes a portfolio memorable and easy to understand? Advice from your experience would help.</p>
+              </div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Delicate flowers in a garden" loading="lazy">
+              <span class="project-index">PROJECT 03</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Growing my skills</h3>
+                <p>Which skills made the biggest difference early in your journey? I’d love to learn from you.</p>
+              </div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A field of colorful flowers" loading="lazy">
+              <span class="project-index">PROJECT 04</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Taking the next step</h3>
+                <p>How do you find new opportunities and keep moving forward when the path is uncertain?</p>
+              </div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-grid wrap">
+        <div>
+          <p class="section-kicker">Have advice for Binti?</p>
+          <h2>Your experience could make my next step clearer.</h2>
+          <p class="contact-copy">If you’ve been there, I’d love to hear what you learned. Reach out and share a little advice.</p>
+        </div>
+        <a class="button button-primary contact-button" href="mailto:your.email@example.com?subject=Advice%20for%20Binti">Email Binti <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <span>© <span id="year">2026</span> Binti. Made with care.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
