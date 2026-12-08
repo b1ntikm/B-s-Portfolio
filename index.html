@@ -287,6 +287,63 @@
       .projects { grid-template-columns: 1fr; }
       .project-image-wrap { aspect-ratio: 1.15; }
     }
+    .nav-links a:nth-child(2) { display: inline; }
+    .editorial-section { border-bottom: 1px solid var(--line); }
+    .book-list { border-top: 1px solid #c9cdb5; }
+    .book-item { border-bottom: 1px solid #c9cdb5; }
+    .book-item summary, .restaurant-item summary {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .book-item summary::-webkit-details-marker, .restaurant-item summary::-webkit-details-marker { display: none; }
+    .book-item summary::after, .restaurant-item summary::after {
+      flex: 0 0 auto;
+      content: "+";
+      color: var(--rose);
+      font: 24px/1 "Cormorant Garamond", serif;
+    }
+    .book-item[open] summary::after, .restaurant-item[open] summary::after { content: "−"; }
+    .book-title { font: 600 26px/1.15 "Cormorant Garamond", serif; }
+    .book-stars { flex: 0 0 auto; color: #b1842e; font-size: 14px; letter-spacing: 0; white-space: nowrap; }
+    .book-detail, .restaurant-detail { max-width: 680px; padding: 0 0 22px; color: #5e604d; font-size: 14px; line-height: 1.75; }
+    .book-detail p, .restaurant-detail p { margin: 0 0 8px; }
+    .book-detail .book-author { color: var(--rose); font-weight: 600; }
+    .restaurant-list { border-top: 1px solid #c9cdb5; }
+    .restaurant-item { border-bottom: 1px solid #c9cdb5; }
+    .restaurant-name { font: 600 28px/1.15 "Cormorant Garamond", serif; }
+    .restaurant-detail a, .discovery-link, .editor-instagram { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .advice-list, .winter-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .advice-item, .winter-item { padding-top: 17px; border-top: 1px solid #c9cdb5; }
+    .advice-item h3, .winter-item h3 { margin-bottom: 9px; color: var(--rose); font: 600 26px/1.15 "Cormorant Garamond", serif; }
+    .advice-item p, .winter-item p { margin: 0; color: #5e604d; font-size: 14px; line-height: 1.75; }
+    .discovery { padding: 72px 0; background: #e6d6a8; }
+    .discovery-inner { display: flex; justify-content: space-between; align-items: center; gap: 36px; }
+    .discovery h2 { max-width: 690px; }
+    .discovery-copy { max-width: 420px; margin: 16px 0 0; color: #57533f; font-size: 15px; line-height: 1.7; }
+    .discovery-link { flex: 0 0 auto; padding: 12px 0; font-size: 13px; font-weight: 700; }
+    .editor { padding: 92px 0; background: #e9e9dc; }
+    .editor-grid { display: grid; grid-template-columns: minmax(240px, .82fr) 1fr; gap: 70px; align-items: center; }
+    .editor-photo-wrap { aspect-ratio: 1.08; overflow: hidden; background: #7394a5; }
+    .editor-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
+    .editor-copy p:not(.section-kicker) { max-width: 530px; margin: 22px 0; color: #5e604d; font-size: 16px; line-height: 1.8; }
+    .editor-instagram { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; }
+    @media (max-width: 700px) {
+      .advice-list, .winter-list { grid-template-columns: 1fr; gap: 22px; }
+      .discovery-inner { align-items: flex-start; flex-direction: column; gap: 20px; }
+      .editor { padding: 72px 0; }
+      .editor-grid { grid-template-columns: 1fr; gap: 28px; }
+      .editor-photo-wrap { max-height: 480px; aspect-ratio: 1.15; }
+    }
+    @media (max-width: 460px) {
+      .book-item summary, .restaurant-item summary { min-height: 68px; }
+      .book-title, .restaurant-name { font-size: 23px; }
+      .book-stars { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -294,9 +351,10 @@
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="wordmark" href="#home">The Slow Burn<span aria-hidden="true">.</span></a>
       <div class="nav-links">
-        <a href="#about">The mood</a>
-        <a href="#work">Field notes</a>
-        <a class="nav-contact" href="#contact">Berlin, with love <span aria-hidden="true">↗</span></a>
+        <a href="#books">Books</a>
+        <a href="#advice">Advice</a>
+        <a href="#restaurants">Restaurants</a>
+        <a class="nav-contact" href="#editor">The editor <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -336,69 +394,77 @@
       </div>
     </section>
 
-    <section class="section work" id="work">
+    <section class="section work editorial-section" id="books">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Currently on my mind</p>
-            <h2>Notes for the slow burn</h2>
+            <p class="section-kicker">On the nightstand</p>
+            <h2>Books I’m currently reading</h2>
           </div>
-            <p class="section-aside">A few things I’m reading, feeling and seeking out around Berlin. Best enjoyed without watching the clock.</p>
+          <p class="section-aside">A few open pages, a few books waiting their turn.</p>
         </div>
-        <div class="projects">
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A small stack of books waiting to be read" loading="lazy">
-              <span class="project-index">ON THE NIGHTSTAND</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Books for the almost-in-love</h3>
-                <p>Dog-eared pages, yearning glances, and stories that make the U-Bahn ride fly by.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A loose bouquet of pink and cream flowers" loading="lazy">
-              <span class="project-index">LOVE, SLOWLY</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Notes on romance</h3>
-                <p>For the tiny gestures, the long way home, and the lovely uncertainty of a beginning.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A candlelit table set for dinner" loading="lazy">
-              <span class="project-index">AT THE TABLE</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>One more course</h3>
-                <p>Little restaurants, generous plates and the kind of evening that refuses to be rushed.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Berlin architecture on a bright afternoon" loading="lazy">
-              <span class="project-index">BERLIN, ALWAYS</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>A city to get lost in</h3>
-                <p>Bookshops in Mitte, late light in Kreuzberg, and familiar streets seen a new way.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
+        <div class="book-list">
+          <details class="book-item">
+            <summary><span class="book-title">Cleopatra and Frankenstein</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></summary>
+            <div class="book-detail"><p class="book-author">Coco Mellors</p><p>A whirlwind marriage between a young British artist and a charming older advertising executive reshapes their lives and the lives of everyone around them.</p></div>
+          </details>
+          <details class="book-item">
+            <summary><span class="book-title">The Idiot</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></summary>
+            <div class="book-detail"><p class="book-author">Elif Batuman</p><p>At Harvard in the 1990s, Selin moves through language, friendship and first love with curiosity and a wonderfully observant eye.</p></div>
+          </details>
+          <details class="book-item">
+            <summary><span class="book-title">Open Water</span><span class="book-stars" aria-label="5 out of 5 stars">★★★★★</span></summary>
+            <div class="book-detail"><p class="book-author">Caleb Azumah Nelson</p><p>Two young Black artists in London find intimacy and tenderness while navigating art, identity and the city around them.</p></div>
+          </details>
+          <details class="book-item">
+            <summary><span class="book-title">Normal People</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></summary>
+            <div class="book-detail"><p class="book-author">Sally Rooney</p><p>Connell and Marianne keep finding their way back to one another as school, university and adulthood change what closeness means.</p></div>
+          </details>
         </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section" id="restaurants">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">A table for two, or three</p><h2>Where to linger in Berlin</h2></div>
+          <p class="section-aside">Tap a name for its Berlin location.</p>
+        </div>
+        <div class="restaurant-list">
+          <details class="restaurant-item"><summary><span class="restaurant-name">Entrecôte</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Entrecote+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Nomad</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Nomad+Berlin+restaurant" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Brasserie Helene</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Brasserie+Helene+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Cassambalis</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cassambalis+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section" id="advice">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-kicker">A little advice</p><h2>For matters of the heart</h2></div></div>
+        <div class="advice-list">
+          <article class="advice-item"><h3>Take your time</h3><p>Let the good things unfold at their own pace. There is no prize for skipping the getting-to-know-you part.</p></article>
+          <article class="advice-item"><h3>Make the plan</h3><p>Pick the place, book the table, bring the book you keep meaning to lend them. Small gestures are still gestures.</p></article>
+          <article class="advice-item"><h3>Stay curious</h3><p>Ask one more question, order something new, and leave room for the evening to surprise you.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section" id="winter">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-kicker">When the days grow short</p><h2>A softer winter in Berlin</h2></div><p class="section-aside">Warm little rituals for the cold months.</p></div>
+        <div class="winter-list">
+          <article class="winter-item"><h3>Browse, then warm up</h3><p>Spend an unhurried afternoon in a bookshop, then find a café for hot chocolate and a few chapters.</p></article>
+          <article class="winter-item"><h3>Let the museum have the afternoon</h3><p>Choose one exhibition, take your time, and end with something warm to eat nearby.</p></article>
+          <article class="winter-item"><h3>Take the long way to dinner</h3><p>Bundle up for a dusk walk through your favourite neighbourhood before settling in for a slow meal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="discovery" id="discovery">
+      <div class="discovery-inner wrap">
+        <div><p class="section-kicker">A recent discovery</p><h2>Killa Acquisition</h2><p class="discovery-copy">A new name on repeat and a little reminder to follow the music wherever it leads.</p></div>
+        <a class="discovery-link" href="https://www.instagram.com/killaacquisition/" target="_blank" rel="noopener noreferrer">Find them on Instagram ↗</a>
       </div>
     </section>
 
@@ -412,12 +478,19 @@
         <a class="button button-primary contact-button" href="mailto:?subject=A%20note%20for%20The%20Slow%20Burn">Send a little note <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+
+    <section class="editor" id="editor">
+      <div class="editor-grid wrap">
+        <div class="editor-photo-wrap"><img class="editor-photo" src="editor-portrait.jpg" alt="Binti, editor of The Slow Burn" loading="lazy"></div>
+        <div class="editor-copy"><p class="section-kicker">The editor</p><h2>A lover in the city, with itchy feet.</h2><p>I’ve travelled a lot, and I’m happiest discovering new food, new places and new things to fall in love with along the way. My favourite place I’ve been is Beira, Mozambique; Berlin is home for now, and there is always somewhere new to wander.</p><a class="editor-instagram" href="https://www.instagram.com/b_nti/" target="_blank" rel="noopener noreferrer">Follow along on Instagram ↗</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner wrap">
       <span>© <span id="year">2026</span> The Slow Burn · Berlin, with affection.</span>
-      <div class="footer-links"><a href="#home">Back to the beginning ↑</a></div>
+      <div class="footer-links"><a href="https://www.instagram.com/b_nti/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#home">Back to the beginning ↑</a></div>
     </div>
   </footer>
 </body>
