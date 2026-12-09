@@ -425,6 +425,16 @@
       object-position: center 22%;
     }
 
+    .color-therapy { padding: 72px 0; background: #dce5e8; }
+    .color-therapy-inner { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: center; }
+    .color-therapy h2 { max-width: 680px; color: #40382d; }
+    .color-therapy-copy { max-width: 680px; margin: 16px 0 18px; color: #4f6269; font-size: 19px; line-height: 1.7; }
+    .color-therapy-swatch { min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; background: #5b4034; color: #f4efe3; }
+    .color-therapy-swatch-label { margin: 0; color: #f0c2b9; font-size: 13px; }
+    .color-therapy-swatch-value { margin: 0; font-family: "Bodoni Moda", "Cormorant Garamond", serif; font-size: 42px; line-height: 1; }
+    .color-therapy-link { display: inline-block; padding: 8px 0; color: #40382d; font-size: 17px; font-weight: 600; text-underline-offset: 4px; }
+    .color-therapy-link:hover { color: var(--wine); }
+
     .contact { padding: 92px 0; background: #efd0d6; color: #44222b; }
     .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: 48px; align-items: start; }
     .contact .section-kicker { color: var(--wine); }
@@ -541,7 +551,7 @@
       .hero-issue { font-size: 15px; }
       .section { padding: 72px 0; }
       .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
-      .about-grid, .thought-list, .astrology-inner, .discovery-inner, .contact-grid, .advice-list, .winter-list, .editor-grid { grid-template-columns: 1fr; gap: 24px; }
+      .about-grid, .thought-list, .astrology-inner, .discovery-inner, .color-therapy-inner, .contact-grid, .advice-list, .winter-list, .editor-grid { grid-template-columns: 1fr; gap: 24px; }
       .about-copy { padding-top: 0; }
       .book-detail { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
       .book-detail .book-cover { width: 64px; height: 92px; }
@@ -755,6 +765,22 @@
           <article class="winter-item"><h3>Browse, then warm up</h3><p>Spend an unhurried afternoon in a bookshop, then find a café for hot chocolate and a few chapters.</p></article>
           <article class="winter-item"><h3>Let the museum have the afternoon</h3><p>Choose one exhibition, take your time, and end with something warm to eat nearby.</p></article>
           <article class="winter-item"><h3>Take the long way to dinner</h3><p>Bundle up for a dusk walk through your favourite neighbourhood before settling in for a slow meal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="color-therapy" id="color-therapy">
+      <div class="color-therapy-inner wrap">
+        <div>
+          <p class="section-kicker">A recent city find</p>
+          <h2>Sunday Color Therapy</h2>
+          <p class="color-therapy-copy">Friends of mine who DJ around the city are behind this party series, with a different colour scheme for every gathering. “Sunday feels better in Color” is the feeling, with the hope of “connecting, gathering and Dancing” to South African Gqom, Afrohouse and Amapiano, bringing a little African summer to wintry Berlin.</p>
+          <p class="color-therapy-copy">The last party's colour was brown. Stay tuned for the next colour and event.</p>
+          <a class="color-therapy-link" href="https://www.instagram.com/sundaycolourtherapy/" target="_blank" rel="noopener noreferrer">Follow Sunday Color Therapy on Instagram ↗</a>
+        </div>
+        <div class="color-therapy-swatch" aria-label="The last Sunday Color Therapy party was brown">
+          <p class="color-therapy-swatch-label">Last party's colour</p>
+          <p class="color-therapy-swatch-value">Brown</p>
         </div>
       </div>
     </section>
