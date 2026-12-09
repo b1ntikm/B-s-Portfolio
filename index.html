@@ -3,221 +3,566 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff8f8">
-  <meta name="description" content="Binti is seeking kind, honest advice and perspectives from people who have been there.">
-  <title>Binti | Seeking Advice</title>
+  <meta name="theme-color" content="#f4efe3">
+  <meta name="description" content="The Slow Burn: books, romance, long dinners and little discoveries in Berlin.">
+  <title>The Slow Burn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --ink: #633344;
-      --paper: #fff8fa;
-      --pink: #f3d9e1;
-      --rose: #d291a5;
-      --muted: #875f6d;
-      --line: #efdde3;
+      --paper: #f4efe3;
+      --linen: #ece5d5;
+      --ink: #3e462b;
+      --muted: #6c6a58;
+      --line: #dad1c0;
+      --wine: #6b2f3d;
+      --blush: #f0b3be;
+      --rose: #a86a73;
+      --sage-deep: #3e462b;
+      --sage-dark: #555e3d;
+      --sage: #98a070;
+      --blue-light: #8faec9;
+      --blue: #698dab;
+      --blue-deep: #436884;
+      --ochre: #9e6d2b;
+      --brass: #9c8039;
+      --marigold: #dfb243;
       --content: 1120px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    ::selection { background: var(--blush); color: var(--wine); }
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: "DM Sans", sans-serif;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
     .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3, .wordmark, .book-title, .restaurant-name {
+      font-family: "Bodoni Moda", "Cormorant Garamond", serif;
+      letter-spacing: -0.02em;
+    }
 
     .site-header {
       position: absolute;
       z-index: 2;
       inset: 0 0 auto;
-      color: var(--ink);
+      color: var(--paper);
     }
     .nav {
       min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgb(99 51 68 / 18%);
+      border-bottom: 1px solid rgb(244 239 227 / 24%);
     }
     .wordmark {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 19px;
-      font-weight: 700;
+      color: var(--paper);
+      font-size: 25px;
+      font-weight: 500;
       text-decoration: none;
-      letter-spacing: 0;
     }
-    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .wordmark span { color: var(--blush); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
     .nav-links a {
-      color: #784b5b;
-      font-size: 13px;
+      color: var(--paper);
+      font-size: 16px;
+      font-weight: 500;
       text-decoration: none;
       transition: color 160ms ease;
     }
-    .nav-links a:hover { color: #b66f87; }
+    .nav-links a:hover { color: var(--blush); }
     .nav-links .nav-contact {
-      padding: 11px 16px;
-      border: 1px solid #d5b2bd;
-      border-radius: 3px;
-      color: var(--ink);
+      padding: 9px 16px;
+      border: 1px solid rgb(244 239 227 / 52%);
+      border-radius: 2px;
+      color: var(--paper);
     }
-    .nav-links .nav-contact:hover { border-color: #b66f87; color: #a45b74; }
+    .nav-links .nav-contact:hover { border-color: var(--blush); background: rgb(240 179 190 / 16%); color: var(--blush); }
 
     .hero {
       position: relative;
-      min-height: 690px;
-      height: min(840px, 100svh);
+      min-height: 700px;
+      height: min(830px, 100svh);
       display: flex;
       align-items: center;
       overflow: hidden;
-      background: #f5e1e7;
-      color: var(--ink);
+      background: #1d1916;
+      color: var(--paper);
     }
-      .hero-image {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 54%;
-        filter: grayscale(1) sepia(.3) hue-rotate(295deg) saturate(1.5);
-        opacity: .6;
-      }
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      filter: sepia(.12) saturate(1.02) contrast(1.04);
+      opacity: .82;
+    }
     .hero::after {
       position: absolute;
       inset: 0;
-      background: rgb(255 235 241 / 52%);
+      background: radial-gradient(circle at center, rgb(22 18 16 / 62%) 0%, rgb(22 18 16 / 46%) 55%, rgb(22 18 16 / 74%) 100%);
       content: "";
     }
-    .hero-inner { position: relative; z-index: 1; padding-top: 76px; }
-    .eyebrow {
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding-top: 76px;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .eyebrow, .section-kicker {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin: 0 0 20px;
-      color: #a45b74;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0;
+      margin: 0 0 18px;
+      color: var(--wine);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
-    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ""; }
-    h1, h2, h3, p { margin-top: 0; }
+    .hero .eyebrow { color: var(--blush); }
+    .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ""; }
     .hero h1 {
-      max-width: 860px;
-      margin-bottom: 23px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(64px, 10vw, 126px);
-      font-weight: 600;
-      line-height: .94;
-      letter-spacing: 0;
+      max-width: 680px;
+      margin-bottom: 20px;
+      color: var(--paper);
+      font-size: clamp(48px, 6.8vw, 84px);
+      font-weight: 500;
+      line-height: .96;
+      text-shadow: 0 2px 24px rgb(16 12 10 / 45%);
     }
-    .hero-copy { max-width: 440px; margin-bottom: 34px; color: #754b5b; font-size: 17px; line-height: 1.7; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .hero h1 em {
+      color: var(--blush);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero-copy {
+      max-width: 460px;
+      margin: 0 auto 32px;
+      color: #ede6d8;
+      font-size: 20px;
+      line-height: 1.65;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
     .button {
       min-height: 48px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 0 19px;
+      padding: 0 21px;
       border: 1px solid transparent;
-      border-radius: 3px;
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: 2px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: .02em;
       text-decoration: none;
-      transition: transform 160ms ease, background 160ms ease;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
     }
     .button:hover { transform: translateY(-2px); }
-    .button-primary { background: #e7b9c8; color: var(--ink); }
-    .button-primary:hover { background: #dda5b7; }
-    .button-quiet { border-color: #c28b9d; color: var(--ink); }
-    .button-quiet:hover { background: rgb(255 248 250 / 65%); }
+    .button-primary { background: var(--blush); color: #3c1822; }
+    .button-primary:hover { background: #f5c6cf; }
+    .button-quiet { border-color: rgb(244 239 227 / 64%); color: var(--paper); }
+    .button-quiet:hover { background: rgb(244 239 227 / 14%); border-color: var(--paper); }
     .hero-note {
       position: absolute;
       z-index: 1;
       right: max(24px, calc((100vw - var(--content)) / 2));
-      bottom: 38px;
-      color: #875f6d;
-      font-size: 11px;
-      letter-spacing: .5px;
+      bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+    }
+    .hero-issue {
+      color: var(--blush);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+    .hero-note-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .palette-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .palette-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
-    .section { padding: 108px 0; }
+    .section { padding: 92px 0; }
     .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 42px; }
-    .section-kicker { margin-bottom: 12px; color: #a45b74; font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
-    h2 { margin-bottom: 0; font-family: "Cormorant Garamond", serif; font-size: clamp(38px, 5vw, 58px); font-weight: 600; line-height: 1.05; letter-spacing: 0; }
-    .section-aside { max-width: 315px; margin-bottom: 4px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    h2 { margin-bottom: 0; font-size: clamp(36px, 4.6vw, 54px); font-weight: 500; line-height: 1.05; }
+    .section-aside { max-width: 320px; margin-bottom: 4px; color: var(--muted); font-size: 17px; font-style: italic; line-height: 1.6; }
 
-    .about { border-bottom: 1px solid var(--line); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 100px; align-items: start; }
-    .about h2 { max-width: 430px; }
-    .about-copy { padding-top: 10px; }
-    .about-copy p { margin-bottom: 18px; color: #754b5b; font-size: 16px; line-height: 1.85; }
-    .about-copy .signature { margin-top: 28px; color: var(--ink); font-family: "Cormorant Garamond", serif; font-size: 25px; font-weight: 600; }
-    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
-    .skill { padding: 9px 12px; border: 1px solid var(--line); border-radius: 2px; color: #754b5b; font-size: 12px; }
+    .editorial-section { border-bottom: 1px solid var(--line); }
 
-    .work { background: #fff0f4; }
-    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 24px; }
-    .project { min-width: 0; }
-    .project-image-wrap { position: relative; aspect-ratio: 1.48; margin-bottom: 18px; overflow: hidden; background: #f0d7df; }
-    .project-image { width: 100%; height: 100%; display: block; object-fit: cover; filter: grayscale(1) sepia(.28) hue-rotate(295deg) saturate(1.45); transition: transform 350ms ease; }
-    .project-image-wrap::after { position: absolute; inset: 0; background: rgb(231 185 200 / 18%); content: ""; pointer-events: none; }
-    .project:hover .project-image { transform: scale(1.035); }
-    .project-index { position: absolute; top: 14px; left: 14px; padding: 7px 10px; background: var(--pink); color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: 0; }
-    .project-info { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
-    .project h3 { margin-bottom: 6px; font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 600; letter-spacing: 0; }
-    .project p { max-width: 400px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .project-arrow { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #d5b2bd; border-radius: 50%; font-size: 16px; }
+    .about { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 96px; align-items: start; }
+    .about h2 { max-width: 440px; }
+    .about-copy { padding-top: 8px; }
+    .about-copy p { margin-bottom: 18px; color: #545343; font-size: 19px; line-height: 1.78; }
+    .about-signature-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .monogram-seal {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(107 47 61 / 35%);
+      border-radius: 50%;
+      background: #f9f5ec;
+      color: var(--wine);
+      font-family: "Pinyon Script", cursive;
+      font-size: 27px;
+      line-height: 1;
+    }
+    .about-copy .signature {
+      margin: 0;
+      color: var(--wine);
+      font-family: "Pinyon Script", cursive;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .skill {
+      padding: 7px 14px;
+      border: 1px solid rgb(85 94 61 / 32%);
+      border-radius: 2px;
+      background: rgb(152 160 112 / 10%);
+      color: var(--sage-dark);
+      font-size: 15px;
+      font-weight: 500;
+    }
 
-    .contact { padding: 106px 0; background: #f7e4ea; color: var(--ink); }
-    .contact-grid { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
-    .contact .section-kicker { color: #a45b74; }
-    .contact h2 { max-width: 620px; }
-    .contact-copy { max-width: 390px; margin: 20px 0 0; color: #875f6d; font-size: 14px; line-height: 1.75; }
-    .contact-button { flex: 0 0 auto; }
-    .footer { padding: 21px 0; background: #f7e4ea; color: #875f6d; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-top: 1px solid #e8cbd5; padding-top: 19px; font-size: 11px; }
+    .work { background: #e5e8d9; }
+    .work .section-kicker { color: var(--sage-dark); }
+    .work h2 { color: var(--sage-deep); }
+    .book-list { border-top: 1px solid #c3c8b2; }
+    .book-item { border-bottom: 1px solid #c3c8b2; }
+    .book-item summary, .restaurant-item summary {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      list-style: none;
+      transition: color 150ms ease;
+    }
+    .book-item summary:hover .book-title,
+    .restaurant-item summary:hover .restaurant-name { color: var(--wine); }
+    .book-item summary::-webkit-details-marker,
+    .restaurant-item summary::-webkit-details-marker { display: none; }
+    .book-item summary::after, .restaurant-item summary::after {
+      flex: 0 0 auto;
+      content: "+";
+      color: var(--wine);
+      font: 26px/1 "Cormorant Garamond", serif;
+    }
+    .book-item[open] summary::after, .restaurant-item[open] summary::after { content: "−"; }
+    .book-item summary { justify-content: flex-start; }
+    .book-cover {
+      width: 52px;
+      height: 74px;
+      flex: 0 0 auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 2px 4px 10px rgb(62 70 43 / 18%);
+    }
+    .book-summary-copy { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .book-title { font-size: 26px; font-weight: 500; line-height: 1.15; transition: color 150ms ease; }
+    .book-stars { flex: 0 0 auto; color: var(--ochre); font-size: 14px; letter-spacing: 1px; white-space: nowrap; }
+    .book-detail {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      max-width: 680px;
+      padding: 4px 0 24px;
+      color: #4f543e;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .book-detail .book-cover { width: 90px; height: 128px; }
+    .book-detail-copy { max-width: 560px; }
+    .book-detail p, .restaurant-detail p { margin: 0 0 8px; }
+    .book-detail .book-author { color: var(--wine); font-weight: 600; font-style: italic; }
+
+    #restaurants { background: var(--paper); }
+    .restaurant-list { border-top: 1px solid #d5c9bc; }
+    .restaurant-item { border-bottom: 1px solid #d5c9bc; }
+    .restaurant-name { font-size: 28px; font-weight: 500; line-height: 1.15; transition: color 150ms ease; }
+    .restaurant-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(180px, .8fr);
+      gap: 22px;
+      align-items: center;
+      padding: 4px 0 24px;
+      color: #565245;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .restaurant-photo {
+      width: 100%;
+      aspect-ratio: 1.55;
+      display: block;
+      object-fit: cover;
+      border-radius: 3px;
+      background: #e6d7d3;
+      filter: sepia(.1) contrast(1.03) saturate(.94);
+      box-shadow: 0 8px 22px rgb(62 70 43 / 10%);
+    }
+    .restaurant-detail a, .discovery-link, .editor-instagram {
+      color: var(--wine);
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    .restaurant-detail a:hover, .discovery-link:hover, .editor-instagram:hover { color: var(--sage-dark); }
+
+    #advice { background: #f8f1ee; }
+    #advice h2 { color: var(--wine); }
+    .advice-list, .winter-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+    .advice-item, .winter-item { padding-top: 18px; border-top: 1px solid #e2c8ce; }
+    .advice-item h3, .winter-item h3 { margin-bottom: 9px; color: var(--wine); font-size: 25px; font-weight: 500; line-height: 1.15; }
+    .advice-item p, .winter-item p { margin: 0; color: #5c4c4f; font-size: 18px; line-height: 1.7; }
+    .thought-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 26px; margin-top: 52px; }
+    .thought-item {
+      padding: 24px 26px;
+      border: 1px solid #e6ccd1;
+      border-radius: 3px;
+      background: #fcf8f5;
+    }
+    .thought-item h3 { margin-bottom: 10px; color: var(--wine); font-size: 29px; font-weight: 500; line-height: 1.14; }
+    .thought-item p { max-width: 520px; margin: 0; color: #5c4c4f; font-size: 18px; line-height: 1.72; }
+
+    .astrology { padding: 68px 0; background: #dce5ed; border-bottom: 1px solid #c7d4e0; }
+    .astrology-inner { display: grid; grid-template-columns: 1.15fr minmax(240px, .72fr); gap: 56px; align-items: center; }
+    .astrology .section-kicker { color: var(--blue-deep); }
+    .astrology h2 { color: #2b455a; font-size: 42px; margin-bottom: 18px; }
+    .astrology-copy { margin: 0; color: #3d5669; font-size: 19px; line-height: 1.75; max-width: 520px; }
+    .astrology-note { margin: 14px 0 0; color: var(--blue-deep); font-size: 22px; font-style: italic; line-height: 1.5; }
+    .astrology-art-wrap {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgb(67 104 132 / 28%);
+      background: #171816;
+      box-shadow: 0 16px 36px rgb(43 69 90 / 16%);
+    }
+    .astrology-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #winter { background: var(--paper); }
+    #winter .section-kicker { color: var(--sage-dark); }
+    .winter-item { border-top-color: #c8ccb8; }
+    .winter-item h3 { color: var(--sage-deep); }
+    .winter-item p { color: #565645; }
+
+    .discovery { padding: 78px 0; background: #e5be59; }
+    .discovery-inner { display: grid; grid-template-columns: 1.15fr minmax(240px, .72fr); gap: 52px; align-items: center; }
+    .discovery .section-kicker { color: #6c4a19; }
+    .discovery h2 { max-width: 690px; color: #342b19; }
+    .discovery-copy { max-width: 440px; margin: 14px 0 20px; color: #4c3d21; font-size: 19px; line-height: 1.65; }
+    .discovery-link { display: inline-block; padding: 8px 0; color: #342b19; font-size: 17px; }
+    .discovery-link:hover { color: var(--wine); }
+    .discovery-photo-wrap {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgb(108 74 25 / 26%);
+      background: #342b19;
+      box-shadow: 0 16px 36px rgb(52 43 25 / 18%);
+    }
+    .discovery-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .contact { padding: 92px 0; background: #efd0d6; color: #44222b; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: 48px; align-items: start; }
+    .contact .section-kicker { color: var(--wine); }
+    .contact h2 { max-width: 580px; color: #44222b; }
+    .contact-copy { max-width: 410px; margin: 18px 0 0; color: #633d47; font-size: 19px; line-height: 1.7; }
+    .note-dropbox {
+      padding: 24px;
+      border: 1px solid rgb(107 47 61 / 24%);
+      border-radius: 4px;
+      background: #fcf8f4;
+      box-shadow: 0 14px 32px rgb(68 34 43 / 10%);
+    }
+    .note-dropbox label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--wine);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .note-dropbox input,
+    .note-dropbox textarea {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border: 1px solid rgb(107 47 61 / 25%);
+      border-radius: 2px;
+      background: #fffdf9;
+      color: #44222b;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      line-height: 1.5;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .note-dropbox textarea { min-height: 116px; resize: vertical; }
+    .note-dropbox input::placeholder,
+    .note-dropbox textarea::placeholder { color: #9a7d84; }
+    .note-dropbox input:focus,
+    .note-dropbox textarea:focus {
+      outline: none;
+      border-color: var(--wine);
+      box-shadow: 0 0 0 2px rgb(107 47 61 / 12%);
+    }
+    .note-dropbox-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .contact-button { flex: 0 0 auto; cursor: pointer; background: var(--wine); color: var(--paper); }
+    .contact-button:hover { background: #582531; }
+    .note-email-fallback {
+      color: var(--wine);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    .note-status {
+      margin: 14px 0 0;
+      color: var(--sage-deep);
+      font-size: 16px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .note-status:empty { display: none; }
+
+    .editor { padding: 92px 0; background: #dce5ed; }
+    .editor-grid { display: grid; grid-template-columns: minmax(240px, .82fr) 1fr; gap: 70px; align-items: center; }
+    .editor-photo-wrap {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--blue-light);
+      border: 1px solid rgb(67 104 132 / 24%);
+      border-radius: 4px;
+      box-shadow: 0 16px 36px rgb(43 69 90 / 14%);
+    }
+    .editor-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform: scale(1.24);
+      transform-origin: 48% 72%;
+      filter: contrast(1.03) saturate(.96);
+    }
+    .editor .section-kicker { color: var(--blue-deep); }
+    .editor h2 { color: #2b455a; }
+    .editor-copy p:not(.section-kicker) { max-width: 530px; margin: 20px 0; color: #3d5669; font-size: 19px; line-height: 1.76; }
+    .editor-instagram { display: inline-block; margin-top: 8px; color: var(--blue-deep); font-size: 17px; }
+    .editor-instagram:hover { color: var(--wine); }
+
+    .footer { padding: 24px 0; background: var(--sage-deep); color: #ddd9cc; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-top: 1px solid rgb(244 239 227 / 22%); padding-top: 18px; font-size: 15px; }
     .footer-links { display: flex; gap: 20px; }
-    .footer a { color: var(--ink); text-decoration: none; }
-    .footer a:hover { color: #a45b74; }
+    .footer a { color: var(--paper); text-decoration: none; }
+    .footer a:hover { color: var(--blush); }
 
     @media (max-width: 700px) {
       .wrap { width: min(100% - 36px, var(--content)); }
       .nav { min-height: 70px; }
-      .nav-links { gap: 17px; }
-      .nav-links a { font-size: 12px; }
-      .nav-links .nav-contact { padding: 9px 11px; }
-      .nav-links a:nth-child(2) { display: none; }
-      .hero { min-height: 650px; height: 88svh; max-height: 780px; }
-      .hero-image { object-position: 58% center; }
-      .hero h1 { font-size: clamp(60px, 15vw, 94px); }
-      .hero-copy { max-width: 360px; font-size: 15px; }
-      .hero-note { right: 18px; bottom: 20px; font-size: 10px; }
-      .section { padding: 76px 0; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 14px; }
+      .nav-links .nav-contact { padding: 8px 11px; }
+      .hero { min-height: 650px; height: 88svh; max-height: 760px; }
+      .hero-image { object-position: center 45%; opacity: .78; }
+      .hero-inner { padding-top: 44px; padding-bottom: 52px; }
+      .hero h1 { font-size: clamp(42px, 10.5vw, 58px); }
+      .hero-copy { max-width: 360px; font-size: 18px; }
+      .hero-note { right: auto; left: 50%; transform: translateX(-50%); bottom: 18px; align-items: center; text-align: center; font-size: 11px; white-space: nowrap; }
+      .hero-issue { font-size: 15px; }
+      .section { padding: 72px 0; }
       .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
-      .section-aside { max-width: 420px; }
-      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .about-grid, .thought-list, .astrology-inner, .discovery-inner, .contact-grid, .advice-list, .winter-list, .editor-grid { grid-template-columns: 1fr; gap: 24px; }
       .about-copy { padding-top: 0; }
-      .projects { grid-template-columns: 1fr; gap: 30px; }
-      .project-image-wrap { aspect-ratio: 1.55; }
-      .contact { padding: 78px 0; }
-      .contact-grid { align-items: start; flex-direction: column; }
+      .book-detail { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+      .book-detail .book-cover { width: 64px; height: 92px; }
+      .book-summary-copy { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .restaurant-detail { grid-template-columns: 1fr; gap: 14px; }
+      .restaurant-photo { aspect-ratio: 1.7; }
+      .astrology { padding: 48px 0; }
+      .astrology h2 { font-size: 36px; }
+      .astrology-art-wrap, .discovery-photo-wrap { max-width: 360px; }
+      .editor { padding: 72px 0; }
+      .editor-photo-wrap { max-height: 460px; aspect-ratio: 1.05; }
     }
-    @media (max-width: 400px) {
+    @media (max-width: 460px) {
       .wrap { width: calc(100% - 30px); }
       .nav-links { gap: 12px; }
-      .nav-links a { font-size: 11px; }
-      .hero h1 { font-size: 58px; }
-      .button { padding-inline: 14px; }
+      .nav-links a { font-size: 13px; }
+      .hero h1 { font-size: 40px; }
+      .button { padding-inline: 15px; }
+      .book-item summary, .restaurant-item summary { min-height: 68px; }
+      .book-title, .restaurant-name { font-size: 23px; }
+      .book-stars { font-size: 12px; }
       .footer-inner { align-items: start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -228,112 +573,163 @@
 <body>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="wordmark" href="#home">Binti<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="#home">The Slow Burn<span aria-hidden="true">.</span></a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#work">Advice topics</a>
-        <a class="nav-contact" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+        <a href="#books">Books</a>
+        <a href="#advice">Advice</a>
+        <a href="#restaurants">Restaurants</a>
+        <a class="nav-contact" href="#editor">The editor <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
-        <img class="hero-image" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="A soft pink floral arrangement" fetchpriority="high">
+        <img class="hero-image" src="hero-december.jpg" alt="Französischer Dom and a lit Christmas tree at Gendarmenmarkt in Berlin at night" fetchpriority="high">
       <div class="hero-inner wrap">
-        <p class="eyebrow">A place for shared wisdom</p>
-        <h1 id="hero-title">Binti is seeking<br>your perspective.</h1>
-        <p class="hero-copy">I’m growing as a creative and looking for kind, honest advice from people who’ve been there.</p>
+        <p class="eyebrow">A journal from Berlin</p>
+        <h1 id="hero-title">Dearest<br><em>December</em></h1>
+        <p class="hero-copy">Books that stay with you. Love in all its in-between chapters. Tables worth lingering at.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#contact">Share your advice <span aria-hidden="true">↓</span></a>
-          <a class="button button-quiet" href="#work">Topics I’m exploring <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="#books">Read the field notes <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="#about">A little about this feeling <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <p class="hero-note">BINTI'S ADVICE JOURNEY &nbsp;·&nbsp; OPEN TO YOUR PERSPECTIVE</p>
+      <div class="hero-note">
+        <span class="hero-issue">The December issue</span>
+        <div class="hero-note-meta">
+          <span>BOOKS &nbsp;·&nbsp; ROMANCE &nbsp;·&nbsp; BERLIN</span>
+          <span class="palette-dots" aria-hidden="true">
+            <span style="background: var(--blush);"></span>
+            <span style="background: var(--sage);"></span>
+            <span style="background: var(--blue-light);"></span>
+            <span style="background: var(--marigold);"></span>
+          </span>
+        </div>
+      </div>
     </section>
 
     <section class="section about" id="about">
       <div class="about-grid wrap">
         <div>
-          <p class="section-kicker">A little about me</p>
-          <h2>Learning out loud, one good conversation at a time.</h2>
+          <p class="section-kicker">A little about the feeling</p>
+          <h2>For the things that ask you to stay a little longer.</h2>
         </div>
         <div class="about-copy">
-          <p>Hi, I’m Binti. I’m building my skills, finding my direction, and learning from people who are generous with what they know.</p>
-          <p>I made this space to ask for advice, hear different perspectives, and connect with people who remember what it was like to be starting out.</p>
-          <div class="skills" aria-label="Skills and interests">
-            <span class="skill">Creative direction</span>
-            <span class="skill">Building confidence</span>
-            <span class="skill">Growing my skills</span>
-            <span class="skill">Finding opportunities</span>
+          <p>The Slow Burn is a love letter to getting lost in a good story, falling for someone slowly, and finding your new favourite corner of the city.</p>
+          <p>Written from Berlin, between bookshop afternoons, flower-market mornings and dinners that turn into one more glass of wine.</p>
+          <div class="skills" aria-label="Things we love">
+            <span class="skill">Well-loved books</span>
+            <span class="skill">Soft-hearted romance</span>
+            <span class="skill">Long Berlin dinners</span>
+            <span class="skill">Little city rituals</span>
           </div>
-          <p class="signature">Warmly, Binti<span aria-hidden="true">.</span></p>
+          <div class="about-signature-row">
+            <span class="monogram-seal" aria-hidden="true">B</span>
+            <p class="signature">With feeling, from Berlin<span aria-hidden="true">.</span></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section work" id="work">
+    <section class="section work editorial-section" id="books">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Your experience could help</p>
-            <h2>What I’d love advice on</h2>
+            <p class="section-kicker">On the nightstand</p>
+            <h2>Books I’m currently reading</h2>
           </div>
-            <p class="section-aside">Choose a topic you know well, or share a lesson you wish you’d heard when you were starting out.</p>
+          <p class="section-aside">A few open pages, a few books waiting their turn.</p>
         </div>
-        <div class="projects">
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Soft pink flowers in bloom" loading="lazy">
-              <span class="project-index">PROJECT 01</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Finding my direction</h3>
-                <p>How did you discover the work that feels right for you? I’d value your perspective.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A bouquet of pink flowers" loading="lazy">
-              <span class="project-index">PROJECT 02</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Building a portfolio</h3>
-                <p>What makes a portfolio memorable and easy to understand? Advice from your experience would help.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Delicate flowers in a garden" loading="lazy">
-              <span class="project-index">PROJECT 03</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Growing my skills</h3>
-                <p>Which skills made the biggest difference early in your journey? I’d love to learn from you.</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image-wrap">
-              <img class="project-image" src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A field of colorful flowers" loading="lazy">
-              <span class="project-index">PROJECT 04</span>
-            </div>
-            <div class="project-info">
-              <div>
-                <h3>Taking the next step</h3>
-                <p>How do you find new opportunities and keep moving forward when the path is uncertain?</p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
+        <div class="book-list">
+          <details class="book-item">
+            <summary><img class="book-cover" src="book-cleopatra.jpg" alt="Cover of Cleopatra and Frankenstein" loading="lazy"><span class="book-summary-copy"><span class="book-title">Cleopatra and Frankenstein</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="book-cleopatra.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Coco Mellors</p><p>A whirlwind marriage between a young British artist and a charming older advertising executive reshapes their lives and the lives of everyone around them.</p></div></div>
+          </details>
+          <details class="book-item">
+            <summary><img class="book-cover" src="book-idiot.jpg" alt="Cover of The Idiot" loading="lazy"><span class="book-summary-copy"><span class="book-title">The Idiot</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="book-idiot.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Elif Batuman</p><p>At Harvard in the 1990s, Selin moves through language, friendship and first love with curiosity and a wonderfully observant eye.</p></div></div>
+          </details>
+          <details class="book-item">
+            <summary><img class="book-cover" src="book-open-water.png" alt="Cover of Open Water" loading="lazy"><span class="book-summary-copy"><span class="book-title">Open Water</span><span class="book-stars" aria-label="5 out of 5 stars">★★★★★</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="book-open-water.png" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Caleb Azumah Nelson</p><p>Two young Black artists in London find intimacy and tenderness while navigating art, identity and the city around them.</p></div></div>
+          </details>
+          <details class="book-item">
+            <summary><img class="book-cover" src="book-normal-people.jpg" alt="Cover of Normal People" loading="lazy"><span class="book-summary-copy"><span class="book-title">Normal People</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="book-normal-people.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Sally Rooney</p><p>Connell and Marianne keep finding their way back to one another as school, university and adulthood change what closeness means.</p></div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section" id="restaurants">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">A table for two, or three</p><h2>Where to linger in Berlin</h2></div>
+          <p class="section-aside">Tap a name for its Berlin location.</p>
+        </div>
+        <div class="restaurant-list">
+          <details class="restaurant-item"><summary><span class="restaurant-name">Entrecôte</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Entrecote+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-entrecote.jpg" alt="Gratinated potatoes, crisp frites and an Entrecôte plate in Berlin" style="object-position: center 44%;" loading="lazy"></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Nomad</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Nomad+Berlin+restaurant" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-nomad.jpg" alt="Candlelit tables and the glowing wine bar inside Nomad in Berlin-Mitte" style="object-position: center 56%;" loading="lazy"></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Brasserie Helene</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Brasserie+Helene+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-helene.jpg" alt="Steak frites and seared fish on marble tables at Brasserie Hélène in Berlin" loading="lazy"></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Cassambalis</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cassambalis+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-cassambalis.jpg" alt="The art-filled dining room and antipasti table inside Cassambalis in Berlin" loading="lazy"></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section" id="advice">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-kicker">A little advice</p><h2>For matters of the heart</h2></div></div>
+        <div class="advice-list">
+          <article class="advice-item"><h3>Take your time</h3><p>Let the good things unfold at their own pace. There is no prize for skipping the getting-to-know-you part.</p></article>
+          <article class="advice-item"><h3>Make the plan</h3><p>Pick the place, book the table, bring the book you keep meaning to lend them. Small gestures are still gestures.</p></article>
+          <article class="advice-item"><h3>Stay curious</h3><p>Ask one more question, order something new, and leave room for the evening to surprise you.</p></article>
+          <article class="advice-item"><h3>Believe the follow-through</h3><p>Consistency is quieter than grand gestures, and usually tells you much more.</p></article>
+          <article class="advice-item"><h3>Let a no be useful</h3><p>It can sting and still be a kindness. Make space for the people who meet you with care.</p></article>
+          <article class="advice-item"><h3>Keep a little mystery</h3><p>Not every feeling needs an immediate verdict. Let a new connection show you what it is.</p></article>
+        </div>
+        <div class="thought-list" aria-label="Thought pieces">
+          <article class="thought-item"><p class="section-kicker">A thought piece</p><h3>The romance of beginning again</h3><p>There is tenderness in being new somewhere: learning the streets, finding your table, and letting a city become familiar one small ritual at a time.</p></article>
+          <article class="thought-item"><p class="section-kicker">A field note</p><h3>On staying open to the detour</h3><p>The best evenings rarely follow the plan exactly. Sometimes the extra walk, the second restaurant, or the book left on the table is the part you remember.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="astrology" id="stars">
+      <div class="astrology-inner wrap">
+        <div>
+          <p class="section-kicker">A small note from the stars</p>
+          <h2>Make room for what feels true.</h2>
+          <p class="astrology-copy">For every sign: this is a lovely moment to listen before you leap, say what you mean gently, and make one plan that gives you something warm to look forward to.</p>
+          <p class="astrology-note">Your heart knows the difference between a spark and a steady flame.</p>
+        </div>
+        <div class="astrology-art-wrap">
+          <img class="astrology-art" src="astrology-zodiac.jpg" alt="Zodiac wheel illustration with sun, moon and twelve signs" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section" id="winter">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-kicker">When the days grow short</p><h2>A softer winter in Berlin</h2></div><p class="section-aside">Warm little rituals for the cold months.</p></div>
+        <div class="winter-list">
+          <article class="winter-item"><h3>Browse, then warm up</h3><p>Spend an unhurried afternoon in a bookshop, then find a café for hot chocolate and a few chapters.</p></article>
+          <article class="winter-item"><h3>Let the museum have the afternoon</h3><p>Choose one exhibition, take your time, and end with something warm to eat nearby.</p></article>
+          <article class="winter-item"><h3>Take the long way to dinner</h3><p>Bundle up for a dusk walk through your favourite neighbourhood before settling in for a slow meal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="discovery" id="discovery">
+      <div class="discovery-inner wrap">
+        <div>
+          <p class="section-kicker">A recent discovery</p>
+          <h2>Killa Acquisition</h2>
+          <p class="discovery-copy">A new name on repeat and a little reminder to follow the music wherever it leads.</p>
+          <a class="discovery-link" href="https://www.instagram.com/killaacquisition/" target="_blank" rel="noopener noreferrer">Find them on Instagram ↗</a>
+        </div>
+        <div class="discovery-photo-wrap">
+          <img class="discovery-photo" src="killa-acquisition.jpg" alt="Killa Acquisition performing in a warm studio session" loading="lazy">
         </div>
       </div>
     </section>
@@ -341,23 +737,74 @@
     <section class="contact" id="contact">
       <div class="contact-grid wrap">
         <div>
-          <p class="section-kicker">Have advice for Binti?</p>
-          <h2>Your experience could make my next step clearer.</h2>
-          <p class="contact-copy">If you’ve been there, I’d love to hear what you learned. Reach out and share a little advice.</p>
+          <p class="section-kicker">A note from you?</p>
+          <h2>Tell me what you’re reading, or where we should eat.</h2>
+          <p class="contact-copy">Bookshop recommendations, dinner tips and very good love stories are always welcome.</p>
         </div>
-        <a class="button button-primary contact-button" href="mailto:your.email@example.com?subject=Advice%20for%20Binti">Email Binti <span aria-hidden="true">↗</span></a>
+        <form class="note-dropbox" id="note-dropbox">
+          <label for="note-name">From</label>
+          <input id="note-name" name="name" type="text" placeholder="Your name (optional)">
+          <label for="note-message">Your note</label>
+          <textarea id="note-message" name="message" rows="4" required placeholder="Leave a book, a restaurant, or a thought for The Slow Burn..."></textarea>
+          <div class="note-dropbox-actions">
+            <button class="button contact-button" type="submit">Drop your note <span aria-hidden="true">↗</span></button>
+            <a class="note-email-fallback" id="note-email-link" href="mailto:?subject=A%20note%20for%20The%20Slow%20Burn">Send by email ↗</a>
+          </div>
+          <p class="note-status" id="note-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="editor" id="editor">
+      <div class="editor-grid wrap">
+        <div class="editor-photo-wrap"><img class="editor-photo" src="editor-portrait.jpg" alt="Binti, editor of The Slow Burn" loading="lazy"></div>
+        <div class="editor-copy"><p class="section-kicker">The editor</p><h2>A lover in the city, with itchy feet.</h2><p>I’ve travelled a lot, and I’m happiest discovering new food, new places and new things to fall in love with along the way. My favourite place I’ve been is Beira, Mozambique; Berlin is home for now, and there is always somewhere new to wander.</p><a class="editor-instagram" href="https://www.instagram.com/b_nti/" target="_blank" rel="noopener noreferrer">Follow along on Instagram ↗</a></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner wrap">
-      <span>© <span id="year">2026</span> Binti. Made with care.</span>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
-      </div>
+      <span>© <span id="year">2026</span> The Slow Burn · Berlin, with affection.</span>
+      <div class="footer-links"><a href="https://www.instagram.com/b_nti/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#home">Back to the beginning ↑</a></div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var form = document.getElementById("note-dropbox");
+      var nameInput = document.getElementById("note-name");
+      var messageInput = document.getElementById("note-message");
+      var statusEl = document.getElementById("note-status");
+      var emailLink = document.getElementById("note-email-link");
+      if (!form) return;
+
+      function updateMailto() {
+        var who = nameInput.value.trim();
+        var msg = messageInput.value.trim();
+        var body = msg + (who ? "\n\n— " + who : "");
+        emailLink.href = "mailto:?subject=" + encodeURIComponent("A note for The Slow Burn") +
+          (body ? "&body=" + encodeURIComponent(body) : "");
+      }
+
+      nameInput.addEventListener("input", updateMailto);
+      messageInput.addEventListener("input", updateMailto);
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var msg = messageInput.value.trim();
+        if (!msg) return;
+        var who = nameInput.value.trim();
+        try {
+          var saved = JSON.parse(localStorage.getItem("slowBurnNotes") || "[]");
+          saved.push({ name: who, message: msg, createdAt: new Date().toISOString() });
+          localStorage.setItem("slowBurnNotes", JSON.stringify(saved));
+        } catch (err) {}
+        updateMailto();
+        statusEl.textContent = "Thank you" + (who ? ", " + who : "") + " — your note is tucked into the box. You can also send it via email if you’d like.";
+        messageInput.value = "";
+        nameInput.value = "";
+      });
+    })();
+  </script>
 </body>
 </html>
