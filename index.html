@@ -344,6 +344,70 @@
       .book-title, .restaurant-name { font-size: 23px; }
       .book-stars { font-size: 12px; }
     }
+    :root {
+      --ink: #593747;
+      --paper: #fbf5f2;
+      --pink: #efcbd5;
+      --rose: #ae687f;
+      --muted: #79636d;
+      --line: #ead9dc;
+      --sage: #8d9277;
+      --blue: #819daf;
+      --marigold: #d3a855;
+    }
+    body { background: var(--paper); }
+    .hero { background: #4a303e; }
+    .hero::after { background: linear-gradient(90deg, rgb(55 32 45 / 70%), rgb(72 42 57 / 36%) 58%, rgb(72 42 57 / 10%)); }
+    .eyebrow, .section-kicker { color: #a45b74; }
+    .hero .eyebrow { color: #f0c5d2; }
+    .hero-copy { color: #fff3f4; }
+    .button-primary { background: #e8b8c7; color: #523344; }
+    .button-primary:hover { background: #f0cbd5; }
+    .button-quiet { border-color: rgb(255 243 244 / 72%); color: #fff3f4; }
+    .hero-note { color: #fff3f4; }
+    .work { background: #f4e4e6; }
+    .project-image-wrap { background: #e9cbd2; }
+    .project-index { background: #fbf5f2; }
+    .contact, .footer { background: #794d5e; }
+    .contact-copy, .footer { color: #f5e7e8; }
+    .footer-inner { border-color: rgb(251 245 242 / 30%); }
+    .editor { background: #f2e4e3; }
+    .book-list, .book-item, .restaurant-list, .restaurant-item { border-color: #e4cbd2; }
+    .book-item summary { justify-content: flex-start; }
+    .book-cover {
+      width: 52px;
+      height: 72px;
+      flex: 0 0 auto;
+      display: block;
+      object-fit: cover;
+      box-shadow: 2px 3px 8px rgb(68 43 53 / 16%);
+    }
+    .book-summary-copy { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .book-detail { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .book-detail .book-cover { width: 90px; height: 126px; }
+    .book-detail-copy { max-width: 560px; }
+    .restaurant-detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(180px, .8fr); gap: 22px; align-items: center; max-width: none; }
+    .restaurant-photo { width: 100%; aspect-ratio: 1.55; display: block; object-fit: cover; background: #e8d1d1; }
+    .advice-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .thought-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 26px; margin-top: 56px; }
+    .thought-item { padding: 22px 0 0; border-top: 1px solid #e4cbd2; }
+    .thought-item h3 { margin-bottom: 10px; font: 600 30px/1.12 "Cormorant Garamond", serif; }
+    .thought-item p { max-width: 520px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .astrology { padding: 54px 0; background: #e7e2e8; }
+    .astrology-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px; align-items: center; }
+    .astrology h2 { font-size: 42px; }
+    .astrology-copy { margin: 0; color: #625464; font-size: 14px; line-height: 1.8; }
+    .astrology-note { margin: 10px 0 0; color: #8b687d; font: italic 19px/1.5 "Cormorant Garamond", serif; }
+    @media (max-width: 700px) {
+      .book-detail { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+      .book-detail .book-cover { width: 64px; height: 90px; }
+      .book-summary-copy { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .restaurant-detail { grid-template-columns: 1fr; gap: 14px; }
+      .restaurant-photo { aspect-ratio: 1.7; }
+      .thought-list, .astrology-inner { grid-template-columns: 1fr; gap: 24px; }
+      .astrology { padding: 42px 0; }
+      .astrology h2 { font-size: 38px; }
+    }
   </style>
 </head>
 <body>
@@ -405,20 +469,20 @@
         </div>
         <div class="book-list">
           <details class="book-item">
-            <summary><span class="book-title">Cleopatra and Frankenstein</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></summary>
-            <div class="book-detail"><p class="book-author">Coco Mellors</p><p>A whirlwind marriage between a young British artist and a charming older advertising executive reshapes their lives and the lives of everyone around them.</p></div>
+            <summary><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9781639730433-M.jpg" alt="Cover of Cleopatra and Frankenstein" loading="lazy"><span class="book-summary-copy"><span class="book-title">Cleopatra and Frankenstein</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9781639730433-M.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Coco Mellors</p><p>A whirlwind marriage between a young British artist and a charming older advertising executive reshapes their lives and the lives of everyone around them.</p></div></div>
           </details>
           <details class="book-item">
-            <summary><span class="book-title">The Idiot</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></summary>
-            <div class="book-detail"><p class="book-author">Elif Batuman</p><p>At Harvard in the 1990s, Selin moves through language, friendship and first love with curiosity and a wonderfully observant eye.</p></div>
+            <summary><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9780143111061-M.jpg" alt="Cover of The Idiot" loading="lazy"><span class="book-summary-copy"><span class="book-title">The Idiot</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9780143111061-M.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Elif Batuman</p><p>At Harvard in the 1990s, Selin moves through language, friendship and first love with curiosity and a wonderfully observant eye.</p></div></div>
           </details>
           <details class="book-item">
-            <summary><span class="book-title">Open Water</span><span class="book-stars" aria-label="5 out of 5 stars">★★★★★</span></summary>
-            <div class="book-detail"><p class="book-author">Caleb Azumah Nelson</p><p>Two young Black artists in London find intimacy and tenderness while navigating art, identity and the city around them.</p></div>
+            <summary><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9780802158547-M.jpg" alt="Cover of Open Water" loading="lazy"><span class="book-summary-copy"><span class="book-title">Open Water</span><span class="book-stars" aria-label="5 out of 5 stars">★★★★★</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9780802158547-M.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Caleb Azumah Nelson</p><p>Two young Black artists in London find intimacy and tenderness while navigating art, identity and the city around them.</p></div></div>
           </details>
           <details class="book-item">
-            <summary><span class="book-title">Normal People</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></summary>
-            <div class="book-detail"><p class="book-author">Sally Rooney</p><p>Connell and Marianne keep finding their way back to one another as school, university and adulthood change what closeness means.</p></div>
+            <summary><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9781984822185-M.jpg" alt="Cover of Normal People" loading="lazy"><span class="book-summary-copy"><span class="book-title">Normal People</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="https://covers.openlibrary.org/b/isbn/9781984822185-M.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Sally Rooney</p><p>Connell and Marianne keep finding their way back to one another as school, university and adulthood change what closeness means.</p></div></div>
           </details>
         </div>
       </div>
@@ -431,10 +495,10 @@
           <p class="section-aside">Tap a name for its Berlin location.</p>
         </div>
         <div class="restaurant-list">
-          <details class="restaurant-item"><summary><span class="restaurant-name">Entrecôte</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Entrecote+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
-          <details class="restaurant-item"><summary><span class="restaurant-name">Nomad</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Nomad+Berlin+restaurant" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
-          <details class="restaurant-item"><summary><span class="restaurant-name">Brasserie Helene</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Brasserie+Helene+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
-          <details class="restaurant-item"><summary><span class="restaurant-name">Cassambalis</span></summary><div class="restaurant-detail"><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cassambalis+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Entrecôte</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Entrecote+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="A candlelit bistro table set for dinner" loading="lazy"></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Nomad</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Nomad+Berlin+restaurant" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Warmly lit restaurant dining room" loading="lazy"></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Brasserie Helene</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Brasserie+Helene+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="A beautifully plated meal in a neighborhood restaurant" loading="lazy"></div></details>
+          <details class="restaurant-item"><summary><span class="restaurant-name">Cassambalis</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cassambalis+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="An intimate restaurant interior ready for dinner" loading="lazy"></div></details>
         </div>
       </div>
     </section>
@@ -446,7 +510,21 @@
           <article class="advice-item"><h3>Take your time</h3><p>Let the good things unfold at their own pace. There is no prize for skipping the getting-to-know-you part.</p></article>
           <article class="advice-item"><h3>Make the plan</h3><p>Pick the place, book the table, bring the book you keep meaning to lend them. Small gestures are still gestures.</p></article>
           <article class="advice-item"><h3>Stay curious</h3><p>Ask one more question, order something new, and leave room for the evening to surprise you.</p></article>
+          <article class="advice-item"><h3>Believe the follow-through</h3><p>Consistency is quieter than grand gestures, and usually tells you much more.</p></article>
+          <article class="advice-item"><h3>Let a no be useful</h3><p>It can sting and still be a kindness. Make space for the people who meet you with care.</p></article>
+          <article class="advice-item"><h3>Keep a little mystery</h3><p>Not every feeling needs an immediate verdict. Let a new connection show you what it is.</p></article>
         </div>
+        <div class="thought-list" aria-label="Thought pieces">
+          <article class="thought-item"><p class="section-kicker">A thought piece</p><h3>The romance of beginning again</h3><p>There is tenderness in being new somewhere: learning the streets, finding your table, and letting a city become familiar one small ritual at a time.</p></article>
+          <article class="thought-item"><p class="section-kicker">A field note</p><h3>On staying open to the detour</h3><p>The best evenings rarely follow the plan exactly. Sometimes the extra walk, the second restaurant, or the book left on the table is the part you remember.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="astrology" id="stars">
+      <div class="astrology-inner wrap">
+        <div><p class="section-kicker">A small note from the stars</p><h2>Make room for what feels true.</h2></div>
+        <div><p class="astrology-copy">For every sign: this is a lovely moment to listen before you leap, say what you mean gently, and make one plan that gives you something warm to look forward to.</p><p class="astrology-note">Your heart knows the difference between a spark and a steady flame.</p></div>
       </div>
     </section>
 
