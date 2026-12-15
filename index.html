@@ -381,6 +381,16 @@
     .astrology h2 { color: #2b455a; font-size: 42px; margin-bottom: 18px; }
     .astrology-copy { margin: 0; color: #3d5669; font-size: 19px; line-height: 1.75; max-width: 520px; }
     .astrology-note { margin: 14px 0 0; color: var(--blue-deep); font-size: 22px; font-style: italic; line-height: 1.5; }
+    .astrology-follow { margin: 16px 0 0; color: #3d5669; font-size: 18px; line-height: 1.65; }
+    .astrology-follow a,
+    .winter-item a {
+      color: var(--wine);
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    .astrology-follow a:hover,
+    .winter-item a:hover { color: var(--blue-deep); }
     .astrology-art-wrap {
       aspect-ratio: 1;
       overflow: hidden;
@@ -424,6 +434,16 @@
       object-fit: cover;
       object-position: center 22%;
     }
+
+    .color-therapy { padding: 72px 0; background: #dce5e8; }
+    .color-therapy-inner { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: center; }
+    .color-therapy h2 { max-width: 680px; color: #40382d; }
+    .color-therapy-copy { max-width: 680px; margin: 16px 0 18px; color: #4f6269; font-size: 19px; line-height: 1.7; }
+    .color-therapy-swatch { min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; background: #5b4034; color: #f4efe3; }
+    .color-therapy-swatch-label { margin: 0; color: #f0c2b9; font-size: 13px; }
+    .color-therapy-swatch-value { margin: 0; font-family: "Bodoni Moda", "Cormorant Garamond", serif; font-size: 42px; line-height: 1; }
+    .color-therapy-link { display: inline-block; padding: 8px 0; color: #40382d; font-size: 17px; font-weight: 600; text-underline-offset: 4px; }
+    .color-therapy-link:hover { color: var(--wine); }
 
     .contact { padding: 92px 0; background: #efd0d6; color: #44222b; }
     .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: 48px; align-items: start; }
@@ -541,7 +561,7 @@
       .hero-issue { font-size: 15px; }
       .section { padding: 72px 0; }
       .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
-      .about-grid, .thought-list, .astrology-inner, .discovery-inner, .contact-grid, .advice-list, .winter-list, .editor-grid { grid-template-columns: 1fr; gap: 24px; }
+      .about-grid, .thought-list, .astrology-inner, .discovery-inner, .color-therapy-inner, .contact-grid, .advice-list, .winter-list, .editor-grid { grid-template-columns: 1fr; gap: 24px; }
       .about-copy { padding-top: 0; }
       .book-detail { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
       .book-detail .book-cover { width: 64px; height: 92px; }
@@ -565,6 +585,7 @@
       .book-stars { font-size: 12px; }
       .footer-inner { align-items: start; flex-direction: column; }
     }
+    .book-note { color: var(--rose); font-size: 12px; font-style: italic; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
@@ -639,7 +660,7 @@
             <p class="section-kicker">On the nightstand</p>
             <h2>Books I’m currently reading</h2>
           </div>
-          <p class="section-aside">A few open pages, a few books waiting their turn.</p>
+          <p class="section-aside">Two stories currently keeping me company.</p>
         </div>
         <div class="book-list">
           <details class="book-item">
@@ -647,16 +668,30 @@
             <div class="book-detail"><img class="book-cover" src="book-cleopatra.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Coco Mellors</p><p>A whirlwind marriage between a young British artist and a charming older advertising executive reshapes their lives and the lives of everyone around them.</p></div></div>
           </details>
           <details class="book-item">
-            <summary><img class="book-cover" src="book-idiot.jpg" alt="Cover of The Idiot" loading="lazy"><span class="book-summary-copy"><span class="book-title">The Idiot</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
-            <div class="book-detail"><img class="book-cover" src="book-idiot.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Elif Batuman</p><p>At Harvard in the 1990s, Selin moves through language, friendship and first love with curiosity and a wonderfully observant eye.</p></div></div>
+            <summary><img class="book-cover" src="book-the-list.jpg" alt="Cover of The List" loading="lazy"><span class="book-summary-copy"><span class="book-title">The List</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="book-the-list.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Yomi Adegoke</p><p>When an anonymous list of alleged abusers puts her fiancé's name in the spotlight, journalist Ola is forced to reckon with love, public truth and the cost of silence.</p></div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section" id="rereading">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Back on the nightstand</p>
+            <h2>Books I’m currently re-reading</h2>
+          </div>
+          <p class="section-aside">Some stories feel like coming home.</p>
+        </div>
+        <div class="book-list">
+          <details class="book-item">
+            <summary><img class="book-cover" src="book-pride-prejudice.jpg" alt="Cover of Pride and Prejudice" loading="lazy"><span class="book-summary-copy"><span class="book-title">Pride and Prejudice</span><span class="book-stars" aria-label="5 out of 5 stars">★★★★★</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="book-pride-prejudice.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Jane Austen</p><p>Elizabeth Bennet and Mr Darcy's first impressions give way to wit, affection and a hard-won understanding.</p><p class="book-note">* A personal winter favourite.</p></div></div>
           </details>
           <details class="book-item">
-            <summary><img class="book-cover" src="book-open-water.png" alt="Cover of Open Water" loading="lazy"><span class="book-summary-copy"><span class="book-title">Open Water</span><span class="book-stars" aria-label="5 out of 5 stars">★★★★★</span></span></summary>
-            <div class="book-detail"><img class="book-cover" src="book-open-water.png" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Caleb Azumah Nelson</p><p>Two young Black artists in London find intimacy and tenderness while navigating art, identity and the city around them.</p></div></div>
-          </details>
-          <details class="book-item">
-            <summary><img class="book-cover" src="book-normal-people.jpg" alt="Cover of Normal People" loading="lazy"><span class="book-summary-copy"><span class="book-title">Normal People</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
-            <div class="book-detail"><img class="book-cover" src="book-normal-people.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Sally Rooney</p><p>Connell and Marianne keep finding their way back to one another as school, university and adulthood change what closeness means.</p></div></div>
+            <summary><img class="book-cover" src="book-those-bones.jpg" alt="Cover of Those Bones Are Not My Child" loading="lazy"><span class="book-summary-copy"><span class="book-title">Those Bones Are Not My Child</span><span class="book-stars" aria-label="4 out of 5 stars">★★★★☆</span></span></summary>
+            <div class="book-detail"><img class="book-cover" src="book-those-bones.jpg" alt="" loading="lazy"><div class="book-detail-copy"><p class="book-author">Toni Cade Bambara</p><p>Set amid the Atlanta child murders, a mother's search for her missing son becomes a powerful portrait of family, community and the fight to be heard.</p></div></div>
           </details>
         </div>
       </div>
@@ -666,13 +701,37 @@
       <div class="wrap">
         <div class="section-heading">
           <div><p class="section-kicker">A table for two, or three</p><h2>Where to linger in Berlin</h2></div>
-          <p class="section-aside">Tap a name for its Berlin location.</p>
+          <p class="section-aside">For a cosy solo date, dinner and drinks with darling friends, or a dimly lit romantic night for two. Open a name for the food, feeling and Berlin location.</p>
         </div>
         <div class="restaurant-list">
-          <details class="restaurant-item"><summary><span class="restaurant-name">Entrecôte</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Entrecote+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-entrecote.jpg" alt="Gratinated potatoes, crisp frites and an Entrecôte plate in Berlin" style="object-position: center 44%;" loading="lazy"></div></details>
-          <details class="restaurant-item"><summary><span class="restaurant-name">Nomad</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Nomad+Berlin+restaurant" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-nomad.jpg" alt="Candlelit tables and the glowing wine bar inside Nomad in Berlin-Mitte" style="object-position: center 56%;" loading="lazy"></div></details>
-          <details class="restaurant-item"><summary><span class="restaurant-name">Brasserie Helene</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Brasserie+Helene+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-helene.jpg" alt="Steak frites and seared fish on marble tables at Brasserie Hélène in Berlin" loading="lazy"></div></details>
-          <details class="restaurant-item"><summary><span class="restaurant-name">Cassambalis</span></summary><div class="restaurant-detail"><div><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cassambalis+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div><img class="restaurant-photo" src="restaurant-cassambalis.jpg" alt="The art-filled dining room and antipasti table inside Cassambalis in Berlin" loading="lazy"></div></details>
+          <details class="restaurant-item">
+            <summary><span class="restaurant-name">Entrecôte</span></summary>
+            <div class="restaurant-detail">
+              <div><p>A classic French-brasserie kind of comfort: grilled entrecôte, crisp fries and rich sauce. A lovely choice for a solo supper at the bar or a candlelit dinner for two.</p><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Entrecote+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div>
+              <img class="restaurant-photo" src="restaurant-entrecote.jpg" alt="Gratinated potatoes, crisp frites and an Entrecôte plate in Berlin" style="object-position: center 44%;" loading="lazy">
+            </div>
+          </details>
+          <details class="restaurant-item">
+            <summary><span class="restaurant-name">Nomad</span></summary>
+            <div class="restaurant-detail">
+              <div><p>A warm, modern Berlin-Mitte bistro with international plates, from brunch favourites like shakshuka to seasonal dinner dishes and handmade pasta. Come with friends, order a few things, and let the evening stretch.</p><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Nomad+Berlin+restaurant" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div>
+              <img class="restaurant-photo" src="restaurant-nomad.jpg" alt="Candlelit tables and the glowing wine bar inside Nomad in Berlin-Mitte" style="object-position: center 56%;" loading="lazy">
+            </div>
+          </details>
+          <details class="restaurant-item">
+            <summary><span class="restaurant-name">Hou Tang Hotpot</span></summary>
+            <div class="restaurant-detail">
+              <div><p>Chinese hotpot is made for gathering: choose a bubbling broth, then cook sliced meats, seafood, mushrooms, greens, noodles or tofu together at the table. The cosiest, most convivial plan for a cold night with darling friends.</p><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Hou+Tang+Hotpot+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div>
+              <img class="restaurant-photo" src="restaurant-houtang.jpg" alt="A split-pot Sichuan hotpot table with sliced meats, dumplings, noodles and fried rice at Hou Tang Hotpot in Berlin" loading="lazy">
+            </div>
+          </details>
+          <details class="restaurant-item">
+            <summary><span class="restaurant-name">Cassambalis</span></summary>
+            <div class="restaurant-detail">
+              <div><p>A cosy Greek-Mediterranean table for generous starters, seafood, grilled meats and pasta, with plenty to pass around. Settle in for a long dinner with friends or a softly lit date-night feast.</p><p>Berlin, Germany</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cassambalis+Berlin" target="_blank" rel="noopener noreferrer">Open location in Maps ↗</a></div>
+              <img class="restaurant-photo" src="restaurant-cassambalis.jpg" alt="The art-filled dining room and antipasti table inside Cassambalis in Berlin" loading="lazy">
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -689,8 +748,8 @@
           <article class="advice-item"><h3>Keep a little mystery</h3><p>Not every feeling needs an immediate verdict. Let a new connection show you what it is.</p></article>
         </div>
         <div class="thought-list" aria-label="Thought pieces">
-          <article class="thought-item"><p class="section-kicker">A thought piece</p><h3>The romance of beginning again</h3><p>There is tenderness in being new somewhere: learning the streets, finding your table, and letting a city become familiar one small ritual at a time.</p></article>
-          <article class="thought-item"><p class="section-kicker">A field note</p><h3>On staying open to the detour</h3><p>The best evenings rarely follow the plan exactly. Sometimes the extra walk, the second restaurant, or the book left on the table is the part you remember.</p></article>
+          <article class="thought-item"><p class="section-kicker">A thought piece</p><h3>The art of noticing</h3><p>Much of a good life hides in plain sight: the way light settles across a winter street, a favourite song catching someone’s shoulder, or the tiny details people reveal before they even say a word.</p></article>
+          <article class="thought-item"><p class="section-kicker">A field note</p><h3>On staying open to the detour</h3><p>The best evenings, like life, rarely follow the plan exactly. Sometimes the extra walk, the next bar, the second restaurant, or the book left on the table is the part you remember.</p></article>
         </div>
       </div>
     </section>
@@ -702,6 +761,7 @@
           <h2>Make room for what feels true.</h2>
           <p class="astrology-copy">For every sign: this is a lovely moment to listen before you leap, say what you mean gently, and make one plan that gives you something warm to look forward to.</p>
           <p class="astrology-note">Your heart knows the difference between a spark and a steady flame.</p>
+          <p class="astrology-follow">For more really good astrology advice, follow <a href="https://www.instagram.com/jupiterian.journey?cnvx=Z3J4ZGd0Z3g2dWtz" target="_blank" rel="noopener noreferrer">Jupiterian.Journey on Instagram ↗</a></p>
         </div>
         <div class="astrology-art-wrap">
           <img class="astrology-art" src="astrology-zodiac.jpg" alt="Zodiac wheel illustration with sun, moon and twelve signs" loading="lazy">
@@ -713,9 +773,25 @@
       <div class="wrap">
         <div class="section-heading"><div><p class="section-kicker">When the days grow short</p><h2>A softer winter in Berlin</h2></div><p class="section-aside">Warm little rituals for the cold months.</p></div>
         <div class="winter-list">
-          <article class="winter-item"><h3>Browse, then warm up</h3><p>Spend an unhurried afternoon in a bookshop, then find a café for hot chocolate and a few chapters.</p></article>
+          <article class="winter-item"><h3>Take a day for the sauna</h3><p>Do as the Germans love to do and lose a cold afternoon to the spa. Try <a href="https://wellnest.me/de" target="_blank" rel="noopener noreferrer">Wellnest ↗</a> — private wellness suites in Berlin with your own sauna, whirlpool and cosy lounge to unwind completely undisturbed.</p></article>
           <article class="winter-item"><h3>Let the museum have the afternoon</h3><p>Choose one exhibition, take your time, and end with something warm to eat nearby.</p></article>
-          <article class="winter-item"><h3>Take the long way to dinner</h3><p>Bundle up for a dusk walk through your favourite neighbourhood before settling in for a slow meal.</p></article>
+          <article class="winter-item"><h3>A case for at-home dates (and solo self-care)</h3><p>Sometimes the warmest night in is the best one: dim lights and lit candles, feel-good movies, and soft music playing in the background—whether shared with someone special or kept entirely to yourself.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="color-therapy" id="color-therapy">
+      <div class="color-therapy-inner wrap">
+        <div>
+          <p class="section-kicker">A recent city find</p>
+          <h2>Sunday Color Therapy</h2>
+          <p class="color-therapy-copy">Friends of mine who DJ around the city are behind this party series, with a different colour scheme for every gathering. “Sunday feels better in Color” is the feeling, with the hope of “connecting, gathering and Dancing” to South African Gqom, Afrohouse and Amapiano, bringing a little African summer to wintry Berlin.</p>
+          <p class="color-therapy-copy">The last party's colour was brown. Stay tuned for the next colour and event.</p>
+          <a class="color-therapy-link" href="https://www.instagram.com/sundaycolourtherapy/" target="_blank" rel="noopener noreferrer">Follow Sunday Color Therapy on Instagram ↗</a>
+        </div>
+        <div class="color-therapy-swatch" aria-label="The last Sunday Color Therapy party was brown">
+          <p class="color-therapy-swatch-label">Last party's colour</p>
+          <p class="color-therapy-swatch-value">Brown</p>
         </div>
       </div>
     </section>
@@ -723,9 +799,9 @@
     <section class="discovery" id="discovery">
       <div class="discovery-inner wrap">
         <div>
-          <p class="section-kicker">A recent discovery</p>
+          <p class="section-kicker">A note from the manager</p>
           <h2>Killa Acquisition</h2>
-          <p class="discovery-copy">A new name on repeat and a little reminder to follow the music wherever it leads.</p>
+          <p class="discovery-copy">Everyone’s favourite band, Killa Acquisition, is one I’m proud to manage. Their 27 November show at a Static Collective event went beautifully, warming the whole room just as the first winter chill was settling in. Stay tuned for what’s next: more shows are on the way.</p>
           <a class="discovery-link" href="https://www.instagram.com/killaacquisition/" target="_blank" rel="noopener noreferrer">Find them on Instagram ↗</a>
         </div>
         <div class="discovery-photo-wrap">
@@ -758,7 +834,7 @@
     <section class="editor" id="editor">
       <div class="editor-grid wrap">
         <div class="editor-photo-wrap"><img class="editor-photo" src="editor-portrait.jpg" alt="Binti, editor of The Slow Burn" loading="lazy"></div>
-        <div class="editor-copy"><p class="section-kicker">The editor</p><h2>A lover in the city, with itchy feet.</h2><p>I’ve travelled a lot, and I’m happiest discovering new food, new places and new things to fall in love with along the way. My favourite place I’ve been is Beira, Mozambique; Berlin is home for now, and there is always somewhere new to wander.</p><a class="editor-instagram" href="https://www.instagram.com/b_nti/" target="_blank" rel="noopener noreferrer">Follow along on Instagram ↗</a></div>
+        <div class="editor-copy"><p class="section-kicker">The editor</p><h2>A lover in the city, figuring it out.</h2><p>I’m someone of many passions who has never believed in choosing just one thing. I manage the band Killa Acquisition as I work toward becoming a music manager, while still leaving room to curate events, gather kindred spirits, and weave the right people into each other’s orbit so they can reach what they’re chasing. Connecting people isn’t just what I do best; it’s the quiet thread running through everything I love.</p><a class="editor-instagram" href="https://www.instagram.com/b_nti/" target="_blank" rel="noopener noreferrer">Follow along on Instagram ↗</a></div>
       </div>
     </section>
   </main>
