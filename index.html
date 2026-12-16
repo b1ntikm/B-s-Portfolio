@@ -417,7 +417,8 @@
     .discovery .section-kicker { color: #6c4a19; }
     .discovery h2 { max-width: 690px; color: #342b19; }
     .discovery-copy { max-width: 440px; margin: 14px 0 20px; color: #4c3d21; font-size: 19px; line-height: 1.65; }
-    .discovery-link { display: inline-block; padding: 8px 0; color: #342b19; font-size: 17px; }
+    .discovery-links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .discovery-link { display: inline-block; padding: 6px 0; color: #342b19; font-size: 17px; }
     .discovery-link:hover { color: var(--wine); }
     .discovery-photo-wrap {
       aspect-ratio: 1;
@@ -802,7 +803,10 @@
           <p class="section-kicker">A note from the manager</p>
           <h2>Killa Acquisition</h2>
           <p class="discovery-copy">Everyone’s favourite band, Killa Acquisition, is one I’m proud to manage. Their 27 November show at a Static Collective event went beautifully, warming the whole room just as the first winter chill was settling in. Stay tuned for what’s next: more shows are on the way.</p>
-          <a class="discovery-link" href="https://www.instagram.com/killaacquisition/" target="_blank" rel="noopener noreferrer">Find them on Instagram ↗</a>
+          <div class="discovery-links">
+            <a class="discovery-link" href="https://open.spotify.com/artist/59OqJykzN7NEiBUDvAMWgN?si=nTnPuZmNQXag0RnrOEWkYw" target="_blank" rel="noopener noreferrer">This is where to find their music on Spotify ↗</a>
+            <a class="discovery-link" href="https://www.instagram.com/killaacquisition/" target="_blank" rel="noopener noreferrer">Find them on Instagram ↗</a>
+          </div>
         </div>
         <div class="discovery-photo-wrap">
           <img class="discovery-photo" src="killa-acquisition.jpg" alt="Killa Acquisition performing in a warm studio session" loading="lazy">
@@ -824,7 +828,7 @@
           <textarea id="note-message" name="message" rows="4" required placeholder="Leave a book, a restaurant, or a thought for The Slow Burn..."></textarea>
           <div class="note-dropbox-actions">
             <button class="button contact-button" type="submit">Drop your note <span aria-hidden="true">↗</span></button>
-            <a class="note-email-fallback" id="note-email-link" href="mailto:?subject=A%20note%20for%20The%20Slow%20Burn">Send by email ↗</a>
+            <a class="note-email-fallback" id="note-email-link" href="mailto:thesleepoversessions@gmail.com?subject=A%20note%20for%20The%20Slow%20Burn">Send by email ↗</a>
           </div>
           <p class="note-status" id="note-status" role="status" aria-live="polite"></p>
         </form>
@@ -858,7 +862,7 @@
         var who = nameInput.value.trim();
         var msg = messageInput.value.trim();
         var body = msg + (who ? "\n\n— " + who : "");
-        emailLink.href = "mailto:?subject=" + encodeURIComponent("A note for The Slow Burn") +
+        emailLink.href = "mailto:thesleepoversessions@gmail.com?subject=" + encodeURIComponent("A note for The Slow Burn") +
           (body ? "&body=" + encodeURIComponent(body) : "");
       }
 
